@@ -1,0 +1,72 @@
+CINECORE,1
+MOVIE,M01,3D,"Thành Phố Sau Mưa",25000,Dolby Atmos
+MOVIE,M02,3D,"Ngọn Hải Đăng Cuối Trời",25000,DTS:X
+MOVIE,M03,3D,"Những Mùa Sao Rơi",25000,Dolby Digital 5.1
+MOVIE,M04,3D,"Bên Kia Tầng Mây",25000,DTS-HD Master Audio 7.1
+MOVIE,M05,3D,"Cánh Rừng Biết Hát",25000,Dolby Atmos
+MOVIE,M06,3D,"Chuyến Tàu Qua Bình Minh",25000,LPCM 7.1
+MOVIE,M07,3D,"Người Giữ Ánh Sáng",25000,DTS:X
+MOVIE,M08,3D,"Hành Tinh Màu Ngọc",25000,Dolby TrueHD 7.1
+MOVIE,M09,3D,"Hòn Đảo Của Gió",25000,Dolby Digital 5.1
+MOVIE,M10,3D,"Biển Trong Tầm Tay",25000,LPCM 5.1
+CUSTOMER,KH01,"Nguyễn Minh An",0000000001,0,Standard
+CUSTOMER,KH02,"Trần Thảo Vy",0000000002,0,Silver
+CUSTOMER,KH03,"Lê Gia Huy",0000000003,0,Gold
+CUSTOMER,KH04,"Phạm Bảo Ngọc",0000000004,0,Standard
+CUSTOMER,KH05,"Hoàng Thanh Tâm",0000000005,0,Silver
+CUSTOMER,KH06,"Võ Quốc Khánh",0000000006,0,Gold
+CUSTOMER,KH07,"Đặng Ngọc Hà",0000000007,0,Standard
+CUSTOMER,KH08,"Bùi Anh Thư",0000000008,0,Silver
+CUSTOMER,KH09,"Đỗ Nhật Minh",0000000009,0,Gold
+CUSTOMER,KH10,"Phan Mai Linh",0000000010,0,Standard
+ROOM,R01,12,12,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard
+ROOM,R02,12,12,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard
+ROOM,R03,12,12,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard
+ROOM,R04,12,12,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard
+ROOM,R05,12,12,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,VIP,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard,Standard
+SHOWTIME,S01,2026-12-28 14:00,R01,M01
+SHOWTIME,S02,2026-12-28 17:00,R02,M02
+SHOWTIME,S03,2026-12-28 20:00,R03,M03
+TICKET,TK0000001,Standard,S01,4,10,125000,2026-12-27 11:17
+TICKET,TK0000002,Student,S01,2,7,125000,2026-12-27 11:17
+TICKET,TK0000003,VIP,S01,5,3,125000,2026-12-27 11:17,20000
+TICKET,TK0000004,Standard,S01,3,10,125000,2026-12-27 11:17
+TICKET,TK0000005,Standard,S01,1,11,125000,2026-12-27 11:17
+TICKET,TK0000006,Student,S01,3,4,125000,2026-12-27 11:17
+TICKET,TK0000007,Standard,S01,2,8,125000,2026-12-27 11:17
+TICKET,TK0000008,VIP,S01,6,2,125000,2026-12-27 11:17,20000
+TICKET,TK0000009,VIP,S01,7,9,125000,2026-12-27 11:17,20000
+TICKET,TK0000010,Student,S01,11,5,125000,2026-12-27 11:17
+TICKET,TK0000011,VIP,S02,5,3,125000,2026-12-27 11:17,20000
+TICKET,TK0000012,Student,S02,10,3,125000,2026-12-27 11:17
+TICKET,TK0000013,Student,S02,9,0,125000,2026-12-27 11:17
+TICKET,TK0000014,VIP,S02,7,11,125000,2026-12-27 11:17,20000
+TICKET,TK0000015,Standard,S02,10,2,125000,2026-12-27 11:17
+TICKET,TK0000016,Standard,S02,1,10,125000,2026-12-27 11:17
+TICKET,TK0000017,Standard,S02,1,4,125000,2026-12-27 11:17
+TICKET,TK0000018,Standard,S02,4,3,125000,2026-12-27 11:17
+TICKET,TK0000019,Student,S02,0,3,125000,2026-12-27 11:17
+TICKET,TK0000020,VIP,S02,5,6,125000,2026-12-27 11:17,20000
+TICKET,TK0000021,VIP,S03,7,2,125000,2026-12-27 11:17,20000
+TICKET,TK0000022,Standard,S03,9,5,125000,2026-12-27 11:17
+TICKET,TK0000023,VIP,S03,7,7,125000,2026-12-27 11:17,20000
+TICKET,TK0000024,Standard,S03,10,1,125000,2026-12-27 11:17
+TICKET,TK0000025,Student,S03,9,9,125000,2026-12-27 11:17
+TICKET,TK0000026,Student,S03,11,9,125000,2026-12-27 11:17
+TICKET,TK0000027,VIP,S03,5,7,125000,2026-12-27 11:17,20000
+TICKET,TK0000028,Standard,S03,9,6,125000,2026-12-27 11:17
+TICKET,TK0000029,Student,S03,10,7,125000,2026-12-27 11:17
+TICKET,TK0000030,Standard,S03,2,3,125000,2026-12-27 11:17
+END
+TICKET_PRICES,2
+PRICE,"M01",Standard,125000,20000
+PRICE,"M02",Standard,125000,20000
+PRICE,"M03",Standard,125000,20000
+PRICE,"M04",Standard,125000,20000
+PRICE,"M05",Standard,125000,20000
+PRICE,"M06",Standard,125000,20000
+PRICE,"M07",Standard,125000,20000
+PRICE,"M08",Standard,125000,20000
+PRICE,"M09",Standard,125000,20000
+PRICE,"M10",Standard,125000,20000
+END_TICKET_PRICES
