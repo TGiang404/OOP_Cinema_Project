@@ -1116,7 +1116,7 @@ void FileMenu(std::unique_ptr<CCinema>& cinema, std::unique_ptr<TicketPrices>& p
 }
 }
 
-int RunCinemaConsole()
+int main()
 {
 #ifdef _WIN32
     SetConsoleCP(CP_UTF8);
