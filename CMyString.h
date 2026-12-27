@@ -34,4 +34,5 @@ private:
 	int m_nLength;
 };
 
-#include "CMyString.cpp"
+bool HasText(const CMyString& text);
+bool IsPrice(double price);

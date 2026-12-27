@@ -1,4 +1,5 @@
 #include "CCinema.h"
+#include <memory>
 
 namespace
 {
@@ -35,6 +36,7 @@ void DeleteItems(CMyArray<T*>& items)
     {
         delete items[i];
     }
+    items.Clear();
 }
 }
 
@@ -45,11 +47,41 @@ CCinema::CCinema()
 
 CCinema::~CCinema()
 {
-    DeleteItems(m_SoldTickets);
-    DeleteItems(m_Showtimes);
-    DeleteItems(m_Rooms);
+    ClearRecords();
+}
+
+void CCinema::ClearRecords()
+{
+    ClearSoldTickets();
+    ClearShowtimes();
+    ClearRooms();
+    ClearMovies();
+    ClearCustomers();
+}
+
+void CCinema::ClearMovies()
+{
     DeleteItems(m_Movies);
+}
+
+void CCinema::ClearRooms()
+{
+    DeleteItems(m_Rooms);
+}
+
+void CCinema::ClearCustomers()
+{
     DeleteItems(m_Customers);
+}
+
+void CCinema::ClearShowtimes()
+{
+    DeleteItems(m_Showtimes);
+}
+
+void CCinema::ClearSoldTickets()
+{
+    DeleteItems(m_SoldTickets);
 }
 
 bool CCinema::AddMovie(CMovie* movie)
@@ -111,9 +143,35 @@ bool CCinema::AddCustomer(CCustomer* customer)
 	return AddById(m_Customers, customer);
 }
 
+void CCinema::SetShowtime(CShowTime* show)
+{
+    m_Showtimes.PushBack(show);
+}
+
+void CCinema::SetSoldTicket(CTicket* ticket)
+{
+    m_SoldTickets.PushBack(ticket);
+}
+
 bool CCinema::Schedule(const CMyString& movieId, const CMyString& roomId, const CMyString& showId, const CMyString& startTime)
 {
-	return false;
+    const int movie = FindIndexById(m_Movies, movieId);
+    const int room = FindIndexById(m_Rooms, roomId);
+    if (movie < 0 || room < 0 || !HasText(showId) || !HasText(startTime) ||
+        FindShowtime(showId))
+        return false;
+
+    for (int i = 0; i < m_Showtimes.GetSize(); ++i)
+    {
+        const CShowTime* existing = m_Showtimes[i];
+        if (existing->GetShowRoom() == m_Rooms[room] && existing->GetStartTime() == startTime)
+            return false;
+    }
+
+    std::unique_ptr<CShowTime> show(new CShowTime(showId, startTime, *m_Rooms[room], *m_Movies[movie]));
+    SetShowtime(show.get());
+    show.release();
+    return true;
 }
 
 CShowTime* CCinema::FindShowtime(const CMyString& id)
@@ -122,7 +180,7 @@ CShowTime* CCinema::FindShowtime(const CMyString& id)
     return index >= 0 ? m_Showtimes[index] : nullptr;
 }
 
-bool CCinema::RecordSale(CTicket* ticket)
+bool CCinema::RecordSale(CTicket* ticket) try
 {
     if (ticket == nullptr || ticket->GetId().Trim().Length() == 0)
     {
@@ -137,9 +195,12 @@ bool CCinema::RecordSale(CTicket* ticket)
 
     int row = ticket->GetRow();
     int col = ticket->GetCol();
-    CRoom* room = show->GetRoom();
-    pair<int, int> roomInfor = room->GetRoom();
-    if (row < 0 || row >= roomInfor.first || col < 0 || col >= roomInfor.second)
+    CRoom* room = show->GetShowRoom();
+    if (!room)
+        return false;
+
+    const auto roomInfo = room->GetRoom();
+    if (row < 0 || row >= roomInfo.first || col < 0 || col >= roomInfo.second)
     {
         return false;
     }
@@ -154,14 +215,32 @@ bool CCinema::RecordSale(CTicket* ticket)
         }
     }
 
-    try
-    {
-        m_SoldTickets.PushBack(ticket);
-    }
-    catch (const std::bad_alloc&)
-    {
-        return false;
-    }
+    m_SoldTickets.PushBack(ticket);
+    return true;
+}
+catch (const std::bad_alloc&)
+{
+    return false;
+}
+
+const CMyArray<CMovie*>& CCinema::GetMovies() const
+{
+    return m_Movies;
+}
+
+const CMyArray<CRoom*>& CCinema::GetRooms() const
+{
+    return m_Rooms;
+}
+
+const CMyArray<CCustomer*>& CCinema::GetCustomers() const
+{
+    return m_Customers;
+}
+
+const CMyArray<CShowTime*>& CCinema::GetShowtimes() const
+{
+    return m_Showtimes;
 }
 
 const CMyArray<CTicket*>& CCinema::GetSoldTickets() const

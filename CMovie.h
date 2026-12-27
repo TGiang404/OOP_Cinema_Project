@@ -2,6 +2,7 @@
 #include "CMyString.h"
 #include "IPrintable.h"
 #include "ISerializable.h"
+#include "CFileOutput.h"
 
 class CMovie : public IPrintable, public ISerializable
 {
@@ -15,7 +16,6 @@ public:
 	virtual void PrintInfo() const;
 	virtual CMyString ToFileString() const;
 	virtual bool FromFileString(const CMyString& line);
-
 
 protected:
 	CMyString m_Id;

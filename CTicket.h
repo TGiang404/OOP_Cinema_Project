@@ -1,6 +1,8 @@
 #pragma once
 #include "CMyString.h"
 #include "CShowTime.h"
+#include "CRoom.h"
+#include "CFileOutput.h"
 
 class CTicket
 {
@@ -16,9 +18,11 @@ public:
 	virtual CMyString ToFileString() const;
 	virtual bool FromFileString(const CMyString& line);
 	CMyString GetId() const;
+	CMyString GetSoldAt() const;
 	CShowTime* GetShowTime() const;
 	int GetRow() const;
 	int GetCol() const;
+	virtual TicketKind GetKind() const = 0;
 	
 
 protected:

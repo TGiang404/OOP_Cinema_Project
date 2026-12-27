@@ -2,9 +2,10 @@
 
 #include "CCinema.h"
 #include "CMovie.h"
-#include "CShowtime.h"
+#include "CShowTime.h"
 #include "CTicket.h"
 #include "CBookingService.h"
+#include "CinemaEnums.h"
 
 class CRevenueReport
 {

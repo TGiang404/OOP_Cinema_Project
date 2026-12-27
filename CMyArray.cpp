@@ -84,6 +84,16 @@ T &CMyArray<T>::operator[](int index)
 }
 
 template <typename T>
+const T& CMyArray<T>::operator[](int index) const
+{
+    if (index < 0 || index >= m_nSize)
+    {
+        throw std::out_of_range("Out of range!");
+    }
+    return m_pItems[index];
+}
+
+template <typename T>
 CMyArray<T> &CMyArray<T>::PushBack(const T &item)
 {
 	if (m_nSize == m_nCapacity)

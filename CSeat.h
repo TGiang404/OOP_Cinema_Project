@@ -1,12 +1,7 @@
 #pragma once
 #include "CMyString.h"
 
-enum class SeatType
-{
-	Standard,
-	VIP,
-	Couple
-};
+#include "CinemaEnums.h"
 
 class CSeat
 {

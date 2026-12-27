@@ -9,13 +9,7 @@
 #include "CStudentTicket.h"
 #include "CRoom.h"
 #include "CSeat.h"
-
-enum class TicketKind
-{
-    Standard,
-    VIP,
-    Student
-};
+#include "CinemaEnums.h"
 
 class CBookingService
 {

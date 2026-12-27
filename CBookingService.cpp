@@ -1,4 +1,6 @@
 #include "CBookingService.h"
+#include <cmath>
+#include <limits>
 
 CBookingService::CBookingService()
 {
@@ -21,9 +23,7 @@ bool CBookingService::SellTicket(const CMyString& showId, int row, int col, Tick
 
     CShowTime* show = m_Cinema->FindShowtime(showId);
     CRoom* room = show != nullptr ? show->GetShowRoom() : nullptr;
-    pair<int, int> roomInfor = room->GetRoom();
-    if (room == nullptr || row < 0 || row >= roomInfor.first ||
-        col < 0 || col >= roomInfor.second || soldAt.Trim().Length() == 0 ||
+    if (!room || !IsSeatInRoom(*room, row, col) || !HasText(soldAt) ||
         !std::isfinite(basePrice) || basePrice < 0.0)
     {
         return false;
@@ -71,7 +71,10 @@ bool CBookingService::SellTicket(const CMyString& showId, int row, int col, Tick
 
 
         char answer = '\0';
-        if (!(std::cin >> answer) || (answer != 'y' && answer != 'Y'))
+        std::cin >> answer;
+        if (std::cin)
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        if (answer != 'y' && answer != 'Y')
         {
             delete ticket;
             return false;

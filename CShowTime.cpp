@@ -1,7 +1,8 @@
 #include "CShowTime.h"
 #include "CTicket.h"
+#include <iomanip>
 
-CShowTime::CShowTime() : m_Id(""), m_StartTime(""), m_Room(nullptr), m_Movie(nullptr), m_Booked(CMyMatrix<bool> ()), m_roomInfor(m_Room->GetRoom())
+CShowTime::CShowTime() : m_Id(""), m_StartTime(""), m_Room(nullptr), m_Movie(nullptr), m_roomInfor(0, 0)
 {
 }
 
@@ -25,7 +26,7 @@ CShowTime::~CShowTime()
 
 bool CShowTime::IsValidSeat(int row, int col) const
 {
-    return row >= 0 && col >= 0 && row < m_roomInfor.first && m_roomInfor.second;
+    return row >= 0 && col >= 0 && row < m_roomInfor.first && col < m_roomInfor.second;
 }
 
 bool CShowTime::BookSeat(int row, int col)
@@ -51,10 +52,20 @@ bool CShowTime::CancelSeat(int row, int col)
 
 void CShowTime::DisplaySeats() const
 {
-    for (int row = 0; row < m_roomInfor.first; row++)
+    const int colDigits = NumberText(m_roomInfor.second).Length();
+    const int width = colDigits > 2 ? colDigits + 1 : 3;
+    const int rowWidth = NumberText(m_roomInfor.first).Length() + 2;
+    std::cout << std::setw(rowWidth) << ' ';
+    for (int col = 0; col < m_roomInfor.second; ++col)
+        std::cout << std::setw(width) << col + 1;
+    std::cout << '\n';
+
+    for (int row = 0; row < m_roomInfor.first; ++row)
     {
-        for (int col = 0; col < m_roomInfor.second; col++)
+        std::cout << std::setw(rowWidth - 2) << row + 1 << "  ";
+        for (int col = 0; col < m_roomInfor.second; ++col)
         {
+            std::cout << std::setw(width);
             if (m_Booked.GetAt(row, col))
                 std::cout << "[X]";
             else if (m_Room->GetSeat(row, col).IsVIP())
@@ -76,21 +87,6 @@ CMyString CShowTime::GetId() const
     return m_Id;
 }
 
-CShowTime* CTicket::GetShowTime() const
-{
-    return m_Showtime;
-}
-
-int CTicket::GetRow() const
-{
-    return m_Row;
-}
-
-int CTicket::GetCol() const
-{
-    return m_Col;
-}
-
 CMyString CShowTime::GetStartTime() const
 {
     return m_StartTime;
@@ -99,4 +95,26 @@ CMyString CShowTime::GetStartTime() const
 CRoom* CShowTime::GetShowRoom() const
 {
     return m_Room;
+}
+
+CMyString CShowTime::ToFileString() const
+{
+    if (!m_Room || !m_Movie || !HasText(m_Id) || !HasText(m_StartTime) ||
+        !HasText(m_Room->GetId()) || !HasText(m_Movie->GetId()))
+        return CMyString();
+    return CMyString("SHOWTIME,") + m_Id + "," + m_StartTime + "," +
+        m_Room->GetId() + "," + m_Movie->GetId();
+}
+
+bool CShowTime::FromFileString(const CMyString& line)
+{
+    Fields fields;
+    if (!SplitCsvFields(line, fields) || fields.GetSize() != 5 ||
+        fields[0] != "SHOWTIME" || !HasText(fields[1]) || !HasText(fields[2]) ||
+        !m_Room || m_Room->GetId() != fields[3] ||
+        !m_Movie || m_Movie->GetId() != fields[4])
+        return false;
+    m_Id = fields[1];
+    m_StartTime = fields[2];
+    return true;
 }

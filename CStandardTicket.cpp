@@ -17,3 +17,9 @@ double CStandardTicket::CalculatePrice() const
 {
     return GetBasePrice();
 }
+
+TicketKind CStandardTicket::GetKind() const
+{
+    return TicketKind::Standard;
+
+}

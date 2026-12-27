@@ -1,5 +1,15 @@
 #include "CMyString.h"
-#include "CMyArray.h"
+#include <cmath>
+
+bool HasText(const CMyString& text)
+{
+    return text.Trim().Length() != 0;
+}
+
+bool IsPrice(double price)
+{
+    return std::isfinite(price) && price >= 0.0;
+}
 
 CMyString::CMyString()
 {

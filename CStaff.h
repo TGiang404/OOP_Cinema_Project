@@ -1,13 +1,6 @@
 #pragma once
 #include "CPerson.h"
-
-enum class Shift
-{
-	None,
-	Morning,
-	Afternoon,
-	Evening
-};
+#include "CinemaEnums.h"
 
 class CStaff : public CPerson
 {

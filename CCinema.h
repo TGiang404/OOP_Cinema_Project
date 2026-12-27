@@ -23,9 +23,23 @@ public:
 	CShowTime* FindShowtime(const CMyString& id);
 
 	bool RecordSale(CTicket* ticket);
+
+	const CMyArray<CMovie*>& GetMovies() const;
+	const CMyArray<CRoom*>& GetRooms() const;
+	const CMyArray<CCustomer*>& GetCustomers() const;
+	const CMyArray<CShowTime*>& GetShowtimes() const;
 	const CMyArray<CTicket*>& GetSoldTickets() const;
+ 	void SetShowtime(CShowTime* show);
+	void SetSoldTicket(CTicket* ticket);
+	void ClearRecords();
 
 private:
+	void ClearMovies();
+	void ClearRooms();
+	void ClearCustomers();
+	void ClearShowtimes();
+	void ClearSoldTickets();
+
 	CMyArray<CMovie*> m_Movies;
 	CMyArray<CRoom*> m_Rooms;
 	CMyArray<CCustomer*> m_Customers;

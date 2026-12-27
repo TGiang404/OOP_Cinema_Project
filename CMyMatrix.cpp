@@ -79,7 +79,7 @@ const T& CMyMatrix<T>::GetAt(int row, int col) const
 {
 	if (row < 0 || row >= m_nRows || col < 0 || col >= m_nCols)
 	{
-		throw out_of_range("Out of range!");
+		throw std::out_of_range("Out of range!");
 	}
 
 	return m_pGrid[row][col];
@@ -90,7 +90,7 @@ CMyMatrix<T> &CMyMatrix<T>::SetAt(int row, int col, const T &value)
 {
 	if (row < 0 || row >= m_nRows || col < 0 || col >= m_nCols)
 	{
-		throw out_of_range("Out of range!");
+		throw std::out_of_range("Out of range!");
 	}
 
 	m_pGrid[row][col] = value;

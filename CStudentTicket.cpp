@@ -17,3 +17,9 @@ double CStudentTicket::CalculatePrice() const
 {
     return GetBasePrice() * 0.8;
 }
+
+TicketKind CStudentTicket::GetKind() const
+{
+    return TicketKind::Student;
+
+}

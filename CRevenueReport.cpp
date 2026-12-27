@@ -4,7 +4,7 @@ CRevenueReport::CRevenueReport()
 {
 }
 
-CRevenueReport::CRevenueReport(const CCinema& cinema)
+CRevenueReport::CRevenueReport(const CCinema& cinema) : m_Cinema(&cinema)
 {
 }
 
@@ -51,5 +51,28 @@ double CRevenueReport::ByTicketKind(TicketKind kind) const
 
 double CRevenueReport::BySaleTime(const CMyString& from, const CMyString& to) const
 {
-    return 0.0;
+    if (!(from < to))
+    {
+        return 0.0;
+    }
+
+    const CMyArray<CTicket*>& tickets = m_Cinema->GetSoldTickets();
+    double total = 0.0;
+
+    for (int i = 0; i < tickets.GetSize(); i++)
+    {
+        const CTicket* ticket = tickets[i];
+        if (ticket == nullptr)
+        {
+            continue;
+        }
+
+        const CMyString& soldAt = ticket->GetSoldAt();
+        if (!(soldAt < from) && soldAt < to)
+        {
+            total += ticket->CalculatePrice();
+        }
+    }
+
+    return total;
 }

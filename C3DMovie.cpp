@@ -45,10 +45,23 @@ void C3DMovie::PrintInfo() const
 
 CMyString C3DMovie::ToFileString() const
 {
-    return CMyString();
+    if (!HasText(m_Id) || !IsPrice(m_GlassesFee))
+        return CMyString();
+    return CMyString("MOVIE,") + m_Id + ",3D,\"" + m_Title + "\"," +
+        NumberText(m_GlassesFee) + "," + m_SoundFormat;
 }
 
 bool C3DMovie::FromFileString(const CMyString& line)
 {
-    return false;
+    Fields fields;
+    double fee;
+    if (!SplitCsvFields(line, fields) || fields.GetSize() != 6 ||
+        fields[0] != "MOVIE" || fields[2] != "3D" || !HasText(fields[1]) ||
+        !ReadNumber(fields[4], fee) || !IsPrice(fee))
+        return false;
+    m_Id = fields[1];
+    m_Title = fields[3];
+    m_GlassesFee = fee;
+    m_SoundFormat = fields[5];
+    return true;
 }

@@ -1,5 +1,5 @@
 #include "CMovie.h"
-
+#include "CFileOutput.h"
 CMovie::CMovie() : m_Id(""), m_Title("")
 {
 }
@@ -12,9 +12,9 @@ CMyString CMovie::GetTitle() const
 {
 	return m_Title;
 }
-CMyString CMovie::GetTitle() const
+CMyString CMovie::GetId() const
 {
-	return m_Id;
+    return m_Id;
 }
 
 bool CMovie::SetTitle(const CMyString& title)
@@ -34,10 +34,18 @@ void CMovie::PrintInfo() const
 
 CMyString CMovie::ToFileString() const
 {
-	return CMyString();
+    if (!HasText(m_Id))
+        return CMyString();
+    return CMyString("MOVIE,") + m_Id + ",2D,\"" + m_Title + "\"";
 }
 
 bool CMovie::FromFileString(const CMyString& line)
 {
-	return false;
+    Fields fields;
+    if (!SplitCsvFields(line, fields) || fields.GetSize() != 4 ||
+        fields[0] != "MOVIE" || fields[2] != "2D" || !HasText(fields[1]))
+        return false;
+    m_Id = fields[1];
+    m_Title = fields[3];
+    return true;
 }

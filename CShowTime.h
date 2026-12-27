@@ -4,6 +4,7 @@
 #include "CMovie.h"
 #include "CMyMatrix.h"
 #include "ISerializable.h"
+#include "CFileOutput.h"
 
 class CShowTime : public ISerializable
 {
@@ -27,7 +28,7 @@ private:
 	CMyString m_StartTime;
 	CRoom* m_Room;
 	CMovie* m_Movie;
-	pair<int, int> m_roomInfor = m_Room->GetRoom();
+	pair<int, int> m_roomInfor;
 	CMyMatrix<bool> m_Booked;
 };
 
