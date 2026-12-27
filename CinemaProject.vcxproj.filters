@@ -24,9 +24,6 @@
     <ClCompile Include="CMyString.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="main.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="CMovie.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>

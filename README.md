@@ -25,13 +25,23 @@ cd OOP_Cinema_Project
 
    ```powershell
    $sources = Get-ChildItem -File -Filter '*.cpp' | Select-Object -ExpandProperty Name
-   g++ -std=c++11 -g $sources -o cinecore.exe
+
+   if (Select-String -LiteralPath 'CCinemaConsole.cpp' -Pattern '^\s*int\s+RunCinemaConsole\s*\(' -Quiet) {
+       $sources = $sources | Where-Object { $_ -ne 'main.cpp' }
+       'int RunCinemaConsole(); int main() { return RunCinemaConsole(); }' |
+           g++ -std=c++11 -g $sources -x c++ - -o cinecore.exe
+   } else {
+       g++ -std=c++11 -g $sources -o cinecore.exe
+   }
+
    if ($LASTEXITCODE -eq 0) { .\cinecore.exe }
    ```
 
-Nếu workspace có task **Build CineCore**, có thể nhấn **Ctrl+Shift+B** để build rồi chạy `.\cinecore.exe` trong terminal.
+Chạy xong, terminal sẽ hiển thị menu **CINECORE | CINEMA MANAGEMENT**. Khối lệnh tự chọn điểm khởi động phù hợp với phiên bản mã nguồn đang mở. File `cinecore.exe` được tạo trong thư mục dự án.
 
 ## 3. Chạy bằng Visual Studio 2022
+
+Để chạy trực tiếp bằng solution, dùng bản mã nguồn có điểm khởi động `int main()` trong `CCinemaConsole.cpp`. Nếu chạy solution và chỉ thấy `0`, bản clone đang dùng điểm khởi động thử cũ. Hãy cập nhật nhánh `develop` sau khi thay đổi này có trên Git hoặc dùng hướng dẫn VS Code ở trên.
 
 1. Trong **Visual Studio Installer**, cài workload **Desktop development with C++**. Kiểm tra đã chọn bộ công cụ **MSVC v143** và một **Windows SDK**. [Hướng dẫn cài C++ cho Visual Studio](https://learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation)
 2. Mở [CinemaProject.sln](CinemaProject.sln) và chọn cấu hình **Debug** với nền tảng **x64**. Nếu cần, nhấp phải vào `CinemaProject` trong **Solution Explorer** và chọn **Set as Startup Project**.
@@ -43,4 +53,4 @@ CineCore dùng thư mục `data/` trong thư mục làm việc hiện tại. Hã
 
 - Trong console, chọn **8. Save or open data > Save to a file**. Nhập tên tệp hoặc nhấn Enter để dùng `cinecore.txt`. CineCore tự tạo `data/` nếu cần.
 - Để mở, chọn **8. Save or open data > Open a saved file**, nhập một tên trong danh sách và xác nhận bằng `y`. Dữ liệu từ tệp sẽ thay thế phiên hiện tại.
-- Nếu có `data/cinemaTest.txt`, chọn tệp này để chạy thử với dữ liệu mẫu. Bản clone có thể bắt đầu từ menu **Movies** và **Screening rooms** để tạo dữ liệu mới.
+- Để chạy thử với dữ liệu mẫu, chọn `cinemaTest.txt` trong danh sách khi mở tệp.
